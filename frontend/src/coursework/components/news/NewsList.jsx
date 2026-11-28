@@ -1,4 +1,4 @@
-import NewsItem from "./NewsItem"
+import NewsItem from "./NewsItem.jsx"
 import { useSelector } from 'react-redux';
 import { selectNewsItems, selectNewsStatus, selectNewsError } from '../../features/news/newsSlice.js';
 
@@ -21,16 +21,14 @@ function NewsList(){
     }
     
     return (
-        <section className = "news-list">
-            <div className = "news-list-container">
-                {news.map(newsItem => (
-                    <NewsItem
-                        key = {newsItem.id}
-                        news = {newsItem}
-                    />
-                ))}
-            </div>
-        </section>
+        <>
+            {news.map(newsItem => (
+                <NewsItem
+                    key={newsItem.id}
+                    news={newsItem}
+                />
+            ))}
+        </>
     );
 }
 

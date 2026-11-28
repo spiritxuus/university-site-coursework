@@ -4,7 +4,6 @@ import MainPage from './components/layout/MainPage.jsx';
 import NewsList from './components/news/NewsList.jsx';
 import NewsDetail from './components/news/NewsDetail.jsx';
 import NotFoundPage from './components/pages/NotFoundPage.jsx';
-import './components/news/news.css'
 import { useDispatch } from 'react-redux';
 import axios from 'axios';
 import { newsLoadingStarted, newsRecieved, newsLoadingFailed } from './features/news/newsSlice.js';
@@ -39,7 +38,7 @@ function App() {
     }, [dispatch]);
 
     return (
-        <BrowserRouter basename='/indexLabSeven.html'>
+        <BrowserRouter basename='/index.html'>
             <Routes>
                 <Route path = "/" element = {<MainPage />}>
                     <Route 
