@@ -27,7 +27,7 @@ function NewsDetail(){
             <section className="glass-panel about-section">
                 <div className="about-section__text">
                     <p>{error}</p>
-                    <Link to = "/" className="glass-panel more-link">Назад</Link>   
+                    <Link to = "/news" className="glass-panel more-link">Назад</Link>   
                 </div>
             </section>
         );
@@ -39,7 +39,7 @@ function NewsDetail(){
                 <div className="about-section__text">
                     <h2>Новость не найдена.</h2>
                     <p>Не удалось найти новость с ID {id}.</p>  
-                    <Link to = "/" className="glass-panel more-link">Назад</Link>
+                    <Link to = "/news" className="glass-panel more-link">Назад</Link>
                 </div>
                 
                 
@@ -53,7 +53,7 @@ function NewsDetail(){
                 <h2>{news.title}</h2>
                 <p>{news.date}</p>
                 <p>{news.fullText}</p>
-                <Link to = "/" className="glass-panel more-link">Назад</Link>   
+                <Link to = "/news" className="glass-panel more-link">Назад</Link>   
             </div>
             
             <img className="about-faculty-section__image" src={news.image} alt={news.title}/>

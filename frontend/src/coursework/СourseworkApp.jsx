@@ -1,16 +1,16 @@
-import {useEffect, useState} from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import MainPage from './components/layout/MainPage.jsx';
 import NewsList from './components/news/NewsList.jsx';
 import NewsDetail from './components/news/NewsDetail.jsx';
+import PublicLayout from './components/layout/PublicLayout.jsx';
+import PagePlaceholder from './components/pages/PagePlaceHolder.jsx';
 import NotFoundPage from './components/pages/NotFoundPage.jsx';
 import { useDispatch } from 'react-redux';
 import axios from 'axios';
 import { newsLoadingStarted, newsRecieved, newsLoadingFailed } from './features/news/newsSlice.js';
-
+import {useEffect} from 'react'
 
 function App() {
-    const dispatch = useDispatch();
+        const dispatch = useDispatch();
 
     useEffect(() => {
         const controller = new AbortController();
@@ -34,26 +34,41 @@ function App() {
             dispatch(newsLoadingFailed(message));
         });
 
-        return () => { controller.abort; };
+        return () => { controller.abort(); };
     }, [dispatch]);
 
     return (
         <BrowserRouter basename='/index.html'>
             <Routes>
-                <Route path = "/" element = {<MainPage />}>
+                <Route path = "/" element = {<PublicLayout />}>
                     <Route 
                         index
-                        element = {<NewsList />}
+                        element = {<PagePlaceholder title="Главная" />}
                     />
 
                     <Route
-                        path = "news/:id"
-                        element = {<NewsDetail />}
+                        path="about"
+                        element={<PagePlaceholder title="Об институте" />}
                     />
 
-                    <Route 
-                        path = "*"
-                        element = {<NotFoundPage />}
+                    <Route
+                        path="faculties"
+                        element={<PagePlaceholder title="Факультеты" />}
+                    />
+
+                    <Route
+                        path="news"
+                        element={<NewsList />}
+                    />
+
+                    <Route
+                        path="news/:id"
+                        element={<NewsDetail />}
+                    />
+
+                    <Route
+                        path="*"
+                        element={<NotFoundPage />}
                     />
                 </Route>
             </Routes>

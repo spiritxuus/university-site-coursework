@@ -38,6 +38,10 @@
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
 }
 
+.header__menu-link.is-active {
+    background-color: rgba(0, 70, 255, 0.4);
+}
+
 .more-link{
     display: inline-flex;
     justify-content: center;
@@ -191,4 +195,19 @@
     opacity: 0.9; 
     filter: invert(1) brightness(2);
     flex-shrink: 0;
+}
+
+.footer-section__contact {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.footer-section__contact p {
+    margin: 0;
+}
+
+.footer-section__social {
+    gap: 1rem;
 }
