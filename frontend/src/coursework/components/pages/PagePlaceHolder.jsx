@@ -5,7 +5,7 @@ function PagePlaceholder({ title }){
                 <h2>{title}</h2>
 
                 <p>
-                    Содержимое страницы будет добавлено на следующем этапе.
+                    Содержимое страницы.
                 </p>
             </div>
         </section>
