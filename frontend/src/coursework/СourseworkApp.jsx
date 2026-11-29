@@ -1,16 +1,19 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { newsLoadingStarted, newsRecieved, newsLoadingFailed } from './features/news/newsSlice.js';
+import { useEffect } from 'react'
+import { useDispatch } from 'react-redux';
+import axios from 'axios';
 import NewsList from './components/news/NewsList.jsx';
 import NewsDetail from './components/news/NewsDetail.jsx';
 import PublicLayout from './components/layout/PublicLayout.jsx';
 import PagePlaceholder from './components/pages/PagePlaceHolder.jsx';
+import HomePage from './components/pages/HomePage.jsx'
+import AboutPage from './components/pages/AboutPage.jsx'
 import NotFoundPage from './components/pages/NotFoundPage.jsx';
-import { useDispatch } from 'react-redux';
-import axios from 'axios';
-import { newsLoadingStarted, newsRecieved, newsLoadingFailed } from './features/news/newsSlice.js';
-import {useEffect} from 'react'
+import FacultiesPage from './components/pages/FacultiesPage.jsx';
 
 function App() {
-        const dispatch = useDispatch();
+    const dispatch = useDispatch();
 
     useEffect(() => {
         const controller = new AbortController();
@@ -43,17 +46,17 @@ function App() {
                 <Route path = "/" element = {<PublicLayout />}>
                     <Route 
                         index
-                        element = {<PagePlaceholder title="Главная" />}
+                        element = {<HomePage />}
                     />
 
                     <Route
                         path="about"
-                        element={<PagePlaceholder title="Об институте" />}
+                        element={<AboutPage />}
                     />
 
                     <Route
                         path="faculties"
-                        element={<PagePlaceholder title="Факультеты" />}
+                        element={<FacultiesPage />}
                     />
 
                     <Route
@@ -74,7 +77,6 @@ function App() {
             </Routes>
         </BrowserRouter>
     )
-
 }
 
 export default App;

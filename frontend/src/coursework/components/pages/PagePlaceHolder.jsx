@@ -3,10 +3,7 @@ function PagePlaceholder({ title }){
         <section className="glass-panel about-section">
             <div className="about-section__text">
                 <h2>{title}</h2>
-
-                <p>
-                    Содержимое страницы.
-                </p>
+                <p> Содержимое страницы. </p>
             </div>
         </section>
     );
