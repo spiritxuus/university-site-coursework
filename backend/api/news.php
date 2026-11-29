@@ -42,46 +42,97 @@ try {
         FROM news
     ';
 
-    $idRaw = $_GET['id'] ?? null;
+    if (isset($_GET['id'])) {
+        $id = filter_var($_GET['id'], FILTER_VALIDATE_INT);
 
-    if ($idRaw === null) {
-        $sql .= ' ORDER BY id DESC';
-        $news = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
-    } else {
-        if (
-            !is_string($idRaw) ||
-            !ctype_digit($idRaw) ||
-            (int) $idRaw <= 0
-        ) {
+        if ($id === false || $id <= 0) {
             respond([
                 'ok' => false,
                 'error' => 'Incorrect id'
             ], 422);
         }
 
-        $stmt = $pdo->prepare($sql . ' WHERE id = :id');
-        $stmt->execute([
-                ':id' => (int) $idRaw
-            ]);
+        $stmt = $pdo -> prepare($sql . ' WHERE id = :id');
+        $stmt -> execute([':id' => $id]);
 
-        $news = $stmt->fetch(PDO::FETCH_ASSOC);
+        $news = $stmt -> fetch(PDO::FETCH_ASSOC);
         if ($news === false) {
-                respond([
-                    'ok' => false,
-                    'error' => 'News not found'
-                ], 404);
-        } 
+            respond([
+                'ok' => false,
+                'error' => 'News not found'
+            ], 404);
+        }
+
+        respond([
+            'ok' => true,
+            'news' => $news
+        ]);
     }
+
+    if (isset($_GET['limit'])) {
+        $limit = filter_var($_GET['limit'], FILTER_VALIDATE_INT);
+
+        if ($limit === false || $limit < 1 || $limit > 4) {
+            respond([
+                'ok' => false,
+                'error' => 'Incorrect number of news'
+            ], 422);
+        }
+
+        $stmt = $pdo -> prepare($sql . ' ORDER BY published_at DESC, id DESC LIMIT :limit');
+        $stmt -> bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt -> execute();
+
+        $news = $stmt -> fetchAll(PDO::FETCH_ASSOC);
+
+        respond([
+            'ok' => true,
+            'news' => $news
+        ]);
+    }
+
+    $page = filter_var($_GET['page'] ?? '1', FILTER_VALIDATE_INT);
+    if ($page === false || $page < 1) {
+        respond([
+            'ok' => false,
+            'error' => 'Incorrect page number'
+        ], 422);
+    }
+
+    $perPage = 4;
+
+    $totalItems = (int)$pdo -> query('SELECT COUNT(*) FROM news') -> fetchColumn();
+    $totalPages = (int)ceil($totalItems / $perPage);
+    if ($totalItems > 0 && $page > $totalPages) {
+        respond([
+            'ok' => false,
+            'error' => 'Page not found'
+        ], 404);
+    }
+
+    $offset = ($page - 1) * $perPage;
+
+    $stmt = $pdo->prepare($sql . ' ORDER BY published_at DESC, id DESC LIMIT :limit OFFSET :offset');
+    $stmt -> bindValue(':limit', $perPage, PDO::PARAM_INT);
+    $stmt -> bindValue(':offset', $offset, PDO::PARAM_INT);
+    $stmt -> execute();
+
+    $news = $stmt -> fetchAll(PDO::FETCH_ASSOC);
 
     respond([
         'ok' => true,
-        'news' => $news
+        'news' => $news,
+        'pagination' => [
+            'page' => $page,
+            'perPage' => $perPage,
+            'totalItems' => $totalItems,
+            'totalPages' => $totalPages
+        ]
     ]);
-    
 } catch (Throwable $e) {
     respond([
         'ok' => false,
-        'error' => $e->getMessage()
+        'error' => $e -> getMessage()
     ], 500);
 }
 
