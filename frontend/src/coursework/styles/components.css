@@ -308,17 +308,14 @@
 
 .news-page {
     width: 80%;
-    margin: 3rem auto;
 }
 
 .news-page__heading {
     margin-bottom: 2rem;
 }
 
-.news-page__grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+.news-page__contents {
+    display: contents;
 }
 
 .news-list-card {
@@ -375,13 +372,16 @@
 }
 
 .news-pagination button {
-    min-width: 42px;
-    height: 42px;
+    min-width: 60px;
+    height: 60px;
     padding: 0 0.75rem;
-    border-radius: 20px;
+    border-radius: 50px;
     color: white;
-    background: rgba(0, 128, 255, 0.25);
+    background: rgba(0, 128, 255, 0.5);
     transition: background-color 0.25s ease;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(10px);
 }
 
 .news-pagination button:hover:not(:disabled) {

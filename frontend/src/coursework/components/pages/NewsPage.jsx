@@ -80,14 +80,10 @@ function NewsPage() {
 
     return (
         <section className="news-page">
-            <h2 className="news-page__heading">
-                Новости института
-            </h2>
-            
             {news.length === 0 ? (
                 <p>Новостей пока нет.</p>
             ) : (
-                <div className="news-page__grid">
+                <div className="news-page__contents">
                     {news.map(newsItem => (
                         <NewsItem
                             key={newsItem.id}
