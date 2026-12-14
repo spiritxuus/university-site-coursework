@@ -1,26 +1,9 @@
 import { Link } from 'react-router-dom';
 import { faculties } from '../../data/faculties.js';
+import FeaturedNewsSlider from '../news/FeaturedNewsSlider.jsx';
 
 
 function HomePage(){
-    const previewNews = [
-        {
-            id: 1,
-            title: 'День открытых дверей',
-            shortText: 'Приглашаем будущих студентов познакомиться с институтом...'
-        },
-        {
-            id: 2,
-            title: 'Новые исследования',
-            shortText: 'Наши лаборатории представили новый проект...'
-        },
-        {
-            id: 3,
-            title: 'Студенческий фестиваль',
-            shortText: 'Приходите на фестиваль науки и технологий...'
-        }
-    ];
-
     return(
         <div className="home-page">
             <section className="glass-panel about-section">
@@ -39,19 +22,11 @@ function HomePage(){
 
             <section className="glass-panel news-section">
                 <h2>Новости института:</h2>
-                <div className="news-slider">
-                    <div className="news-slider__track">
-                        {previewNews.map(news => (
-                            <article className="news-card" key={news.id}>
-                                <h3>{news.title}</h3>
-                                <p>{news.shortText}</p>
-                                <Link to="/news" className="glass-panel more-link"> Читать далее </Link>
-                            </article>
-                        ))}
-                    </div>
-                </div>
+                <FeaturedNewsSlider />
+                <Link to="/news" className="glass-panel more-link">
+                    Все новости
+                </Link>
             </section>
-
 
             <section className="glass-panel faculty-section">
                 <h2>Факультеты:</h2>
