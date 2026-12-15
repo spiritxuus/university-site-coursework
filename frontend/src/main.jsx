@@ -5,7 +5,7 @@ import './coursework/styles/reset.css';
 import './coursework/styles/main.css';
 import './coursework/styles/components.css';
 //import './coursework/styles/responsive.css';
-//import './coursework/styles/admin.css';
+import './coursework/styles/admin.css';
 import store from './coursework/app/store.js';
 import { Provider } from 'react-redux';
 
