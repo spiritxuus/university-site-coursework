@@ -75,7 +75,7 @@
     align-items: center;
     width: 80%;
     margin: 3rem auto;
-    padding: 2rem;
+    padding: 1.5rem;
 }
 
 .about-section__text{
@@ -97,6 +97,15 @@
     aspect-ratio: 16/9;
     object-fit: cover;
     border-radius: 32px;
+}
+
+.news-panel{
+    display: grid;
+    grid-template-columns: 1.1fr 0.5fr;
+    align-items: center;
+    width: 80%;
+    margin: 1rem auto;
+    padding: 1.5rem;
 }
 
 .news-section {
@@ -307,7 +316,7 @@
 }
 
 .news-page {
-    width: 80%;
+    width: auto;
 }
 
 .news-page__heading {

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 function NewsItem({news}){
     return (
-        <section className="glass-panel about-section">
+        <section className="glass-panel news-panel">
             <div className="about-section__text">
                 <h2>{news.title}</h2>
                 <p>{news.date}</p>
