@@ -63,9 +63,10 @@ if ($method === 'GET') {
             'news' => $news
         ]);
     } catch (Throwable $e) {
+        error_log('Admin news API error: ' . $e->getMessage());
         borealis_admin_respond([
             'ok' => false,
-            'error' => $e->getMessage()
+            'error' => 'Internal server error'
         ], 500);
     }
 }
@@ -345,8 +346,9 @@ try {
     ], 422);
 
 } catch (Throwable $e) {
+    error_log('Admin news API error: ' . $e->getMessage());
     borealis_admin_respond([
         'ok' => false,
-        'error' => $e->getMessage()
+        'error' => 'Internal server error'
     ], 500);
 }

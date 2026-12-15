@@ -17,7 +17,15 @@ function AdminDashboardPage() {
         useEffect(() => {
         axios.get('/api/admin/news.php')
             .then(response => {
-                setNews(response.data.news);
+                const data = response.data;
+                if (!data ||
+                    data.ok !== true ||
+                    !Array.isArray(data.news)
+                ) {
+                    throw new Error('Invalid news response');
+                }
+
+                setNews(data.news);
             })
             .catch(error => {
                 if (error.response && error.response.status === 401) {

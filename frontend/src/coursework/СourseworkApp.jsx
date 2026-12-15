@@ -29,7 +29,20 @@ function App() {
 
         axios.get('/api/admin/auth.php')
             .then(response => {
-                dispatch(setAuthData(response.data));
+                const data = response.data;
+                if (!data ||
+                    typeof data !== 'object' ||
+                    typeof data.authenticated !== 'boolean' ||
+                    typeof data.csrfToken !== 'string'
+                ) {
+                    throw new Error('Invalid authorization response');
+                }
+
+                dispatch(setAuthData({
+                    authenticated: data.authenticated,
+                    username: data.username,
+                    csrfToken: data.csrfToken
+                }));
             })
             .catch(error => {
                 console.error('Ошибка проверки авторизации:', error);

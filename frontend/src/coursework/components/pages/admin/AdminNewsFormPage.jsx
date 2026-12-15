@@ -57,6 +57,13 @@ function AdminNewsFormPage() {
             }
         })
             .then(response => {
+                if (!response.data ||
+                    response.data.ok !== true ||
+                    !response.data.news
+                ) {
+                    throw new Error('Invalid news response');
+                }
+
                 const news = response.data.news;
 
                 setForm({
