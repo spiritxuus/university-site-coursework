@@ -13,6 +13,7 @@ import { setAuthData, setAuthChecked, selectAuthChecked } from './features/auth/
 import AdminRoute from './components/admin/AdminRoute.jsx';
 import AdminLoginPage from './components/pages/admin/AdminLoginPage.jsx';
 import AdminDashboardPage from './components/pages/admin/AdminDashboardPage.jsx';
+import AdminNewsFormPage from './components/pages/admin/AdminNewsFormPage.jsx';
 
 function App() {
     const dispatch = useDispatch();
@@ -91,10 +92,20 @@ function App() {
                     element={<AdminLoginPage />}
                 />
 
-                <Route element={<AdminRoute />}>
+                <Route path="/admin" element={<AdminRoute />}>
                     <Route
-                        path="/admin"
+                        index
                         element={<AdminDashboardPage />}
+                    />
+
+                    <Route
+                        path="news/new"
+                        element={<AdminNewsFormPage />}
+                    />
+
+                    <Route
+                        path="news/:id/edit"
+                        element={<AdminNewsFormPage />}
                     />
                 </Route>
             </Routes>
