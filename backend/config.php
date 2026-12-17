@@ -40,6 +40,17 @@ function mivlgu_pdo(): PDO
         )'
     );
 
+    $pdo->exec(
+        'CREATE TABLE IF NOT EXISTS news (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            published_at TEXT NOT NULL,
+            image TEXT NOT NULL,
+            short_text TEXT NOT NULL,
+            full_text TEXT NOT NULL
+        )'
+    );
+
     return $pdo;
 }
 
